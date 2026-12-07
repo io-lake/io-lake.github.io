@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../assets/brand/iolake-favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -2276,6 +2276,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#request-rate-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request rate limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#users-and-access-keys" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3370,6 +3381,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#request-rate-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request rate limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#users-and-access-keys" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3673,6 +3695,36 @@ multipart completion. It is refused before any of its bytes are stored.</p>
   <code>architecture/design/s3/quotas.md</code>.</li>
 </ul>
 <p>Refusals are counted in <code>iolake_s3_quota_refusals_total{scope}</code>.</p>
+<h2 id="request-rate-limits">Request rate limits<a class="headerlink" href="#request-rate-limits" title="Permanent link">&para;</a></h2>
+<p>A bucket and a tenant can each have a request rate limit: requests per
+second and a burst, how many may come at once above that rate. A tenant's
+limit covers all its buckets together. 0 rps means no limit; a burst of 0
+means a burst equal to the rate.</p>
+<div class="highlight"><pre><span></span><code>iolakectl<span class="w"> </span>bucket<span class="w"> </span>rate-limit<span class="w"> </span><span class="nb">set</span><span class="w"> </span>photos<span class="w"> </span>--rps<span class="w"> </span><span class="m">200</span><span class="w"> </span>--burst<span class="w"> </span><span class="m">400</span>
+iolakectl<span class="w"> </span>bucket<span class="w"> </span>rate-limit<span class="w"> </span>get<span class="w"> </span>photos
+iolakectl<span class="w"> </span>tenant<span class="w"> </span>rate-limit<span class="w"> </span><span class="nb">set</span><span class="w"> </span>acme<span class="w"> </span>--rps<span class="w"> </span><span class="m">1000</span>
+<span class="c1"># or: PUT /_admin/buckets/{bucket}/rate-limit  {"rps": N, "burst": N}</span>
+<span class="c1">#     PUT /_admin/tenants/{tenant}/rate-limit  {"rps": N, "burst": N}</span>
+</code></pre></div>
+<p>A bucket's limit can be set by a system admin or by its tenant's admin. A
+tenant's limit is its ceiling, so only a system admin sets it; the
+tenant's admin can read it.</p>
+<p>A request over either limit is refused with <strong>503 <code>SlowDown</code></strong> and
+<code>Retry-After</code>, which S3 SDKs retry with backoff. The response names the
+limit it hit in <code>x-ratelimit-scope</code> (<code>bucket</code> or <code>tenant</code>). Every request
+to a bucket counts, browser uploads included; requests that name no bucket
+(listing buckets, the admin API, the catalogs) don't.</p>
+<ul>
+<li><strong>Limits are per gateway.</strong> With N gateways, a bucket gets up to N times
+  its rate. Divide the rate you want by the number of gateways.</li>
+<li><strong>A change holds at once on the gateway that made it,</strong> and on the others
+  within their cache's refresh, a few seconds.</li>
+<li><strong>During a rolling upgrade, don't set limits</strong> until every node runs the
+  release that has them: a node of the release before that rewrites a
+  bucket or a tenant clears its limit.</li>
+</ul>
+<p>Refusals are counted in <code>iolake_gateway_rate_limited_total{scope,name}</code>. The
+design is in <code>architecture/design/s3/rate-limits.md</code>.</p>
 <h2 id="users-and-access-keys">Users and access keys<a class="headerlink" href="#users-and-access-keys" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4289,7 +4341,7 @@ write that says only that is accepted; any other ACL write is refused with
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "dev", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../installation/sizing-calculator.js"></script>
       
