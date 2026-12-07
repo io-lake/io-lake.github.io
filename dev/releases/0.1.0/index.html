@@ -3966,6 +3966,11 @@ the same core. Apache-2.0, every feature.</p>
   retry with backoff. A tenant's admin sets its buckets' limits, a system
   admin the tenant's. Limits are per gateway
   (<a href="../../operations-guide/administration/iam/#request-rate-limits">IAM</a>).</li>
+<li><strong>Audit search and export.</strong> The console's Audit page searches the audit
+  log over a time range, by API and text, and downloads it as NDJSON or CSV;
+  the admin API serves the same (<code>GET /_admin/audit/events</code>). A tenant admin
+  sees only its tenant's events
+  (<a href="../../operations-guide/administration/audit/#searching-and-exporting">audit</a>).</li>
 </ul>
 <h2 id="changes-since-010-rc3">Changes since 0.1.0-rc.3<a class="headerlink" href="#changes-since-010-rc3" title="Permanent link">&para;</a></h2>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>

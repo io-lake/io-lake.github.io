@@ -2197,6 +2197,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#searching-and-exporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Searching and exporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sdks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3315,6 +3326,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#searching-and-exporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Searching and exporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sdks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3552,6 +3574,39 @@ delivered.</p>
 </tbody>
 </table>
 <p>Alert on <code>iolake_audit_dropped_total</code> increasing.</p>
+<h2 id="searching-and-exporting">Searching and exporting<a class="headerlink" href="#searching-and-exporting" title="Permanent link">&para;</a></h2>
+<p>The events in the system bucket can be searched and downloaded, in the
+console's <strong>Audit</strong> page (under Security) or from the admin API:</p>
+<div class="highlight"><pre><span></span><code>GET /_admin/audit/events?from=&lt;time&gt;&amp;to=&lt;time&gt;[&amp;api=][&amp;tenant=][&amp;q=][&amp;limit=N][&amp;format=csv]
+</code></pre></div>
+<ul>
+<li><code>from</code> and <code>to</code> are RFC 3339 times (<code>2026-11-08T00:00:00Z</code>); the range is
+  at most 31 days.</li>
+<li><code>api</code> keeps one surface: <code>s3</code>, <code>admin</code>, <code>console</code>, <code>sts</code>, <code>iceberg</code>,
+  <code>unity</code> or <code>delta-sharing</code>. <code>q</code> keeps events whose JSON contains the text,
+  ignoring case.</li>
+<li>With <code>limit</code> (at most 10 000), the answer is a JSON array of the newest
+  matches, newest first: the console's search. Without it, every match is
+  streamed as a download, NDJSON or, with <code>format=csv</code>, CSV. At most 4
+  downloads run at once on a gateway; a fifth is answered 503 with
+  <code>Retry-After</code>.</li>
+<li><strong>A tenant admin sees only its tenant's events</strong>: those on its buckets and
+  those its users made, whoever the caller (a system admin's request to one of
+  the tenant's buckets is the tenant's event too). Asking for another tenant
+  is refused with 403. A system admin sees every tenant, or one with
+  <code>tenant=</code>.</li>
+<li><strong>Nothing is skipped silently.</strong> If part of the log can't be read, a search
+  answers 503, and a download ends with an error instead of a complete-looking
+  file. In CSV, a field that a spreadsheet would run as a formula (one that
+  starts with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, a tab or a carriage return) starts with <code>'</code>.</li>
+<li>It needs the system bucket: a gateway started without
+  <code>--audit-system-bucket</code> and <code>--audit-spool</code> answers 409.</li>
+</ul>
+<p>An object holds a batch and is filed under the hour of the batch's first
+event, so an export also reads the hour before <code>from</code>. Events that waited in
+the spool for more than an hour before delivery (the system bucket was
+unreachable) can sit in an earlier hour's object than that, and a range
+starting just after them misses them.</p>
 <h2 id="sdks">SDKs<a class="headerlink" href="#sdks" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">admin</span><span class="o">.</span><span class="n">put_audit_config</span><span class="p">({</span><span class="s2">"targets"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"webhook"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"siem"</span><span class="p">,</span> <span class="s2">"url"</span><span class="p">:</span> <span class="s2">"https://siem.example/x"</span><span class="p">}],</span>
                         <span class="s2">"allowed_tenant_hosts"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"siem.acme.example"</span><span class="p">]})</span>
