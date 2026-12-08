@@ -1852,6 +1852,148 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_9" id="__nav_5_8_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026 12 08
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_8_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026 12 08
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_9_1" id="__nav_5_8_9_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux amd64
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_8_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_9_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux amd64
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/s3-compatibility/2026-12-08/linux-amd64/summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ceph s3-tests results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3186,6 +3328,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#upgrading-a-010-rc4-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrading a 0.1.0-rc.4 cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3555,6 +3708,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#upgrading-a-010-rc4-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrading a 0.1.0-rc.4 cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3778,8 +3942,8 @@
 Rust, on one storage core (erasure coding, failure-domain-aware placement,
 repair, metadata on Raft), with data lake catalogs and block volumes on
 the same core. Apache-2.0, every feature.</p>
-<p><strong>Status:</strong> release candidate 0.1.0-rc.4, 2026-11-05 (0.1.0-rc.3:
-2026-10-23; 0.1.0-rc.2: 2026-10-21; 0.1.0-rc.1: 2026-10-18). What remains before
+<p><strong>Status:</strong> release candidate 0.1.0-rc.5, 2026-12-08 (0.1.0-rc.4:
+2026-11-05; 0.1.0-rc.3: 2026-10-23; 0.1.0-rc.2: 2026-10-21; 0.1.0-rc.1: 2026-10-18). What remains before
 0.1.0 is final is in the <a href="../../ROADMAP/#010-the-first-release-release-candidate">roadmap</a>.</p>
 <h2 id="an-early-release">An early release<a class="headerlink" href="#an-early-release" title="Permanent link">&para;</a></h2>
 <p>0.1.0 is early, and says so in its number. What that means:</p>
@@ -3793,8 +3957,8 @@ the same core. Apache-2.0, every feature.</p>
   under a filesystem and a database. File access is not built.</li>
 <li><strong>The promise that holds from 0.1.0 on:</strong> adjacent releases upgrade one
   node at a time, under traffic, with every object readable after; the
-  release candidates do too, each to the next (0.1.0-rc.1 to rc.2, rc.2
-  to rc.3, and the last one to 0.1.0)
+  release candidates do too, each to the next (0.1.0-rc.1 to rc.2, and so on
+  to rc.5, and the last one to 0.1.0)
   (<a href="../../operations-guide/operations/upgrades/">upgrades</a>). An
   acknowledgement means the data is on stable storage, in every release.</li>
 <li><strong>What may change between 0.x releases:</strong> the admin API, the CLI and
@@ -4002,6 +4166,7 @@ the same core. Apache-2.0, every feature.</p>
   <a href="../../operations-guide/installation/hardware-sizing/">hardware sizing</a>).</li>
 </ul>
 <h2 id="changes-since-010-rc4">Changes since 0.1.0-rc.4<a class="headerlink" href="#changes-since-010-rc4" title="Permanent link">&para;</a></h2>
+<p>Released as 0.1.0-rc.5.</p>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Request rate limits per bucket and per tenant.</strong> A bucket or a tenant
@@ -4043,6 +4208,24 @@ the same core. Apache-2.0, every feature.</p>
   with a condition on an <code>aws:</code> or <code>s3:</code> key no request carries
   (<code>aws:Referer</code>, <code>s3:VersionId</code>), or with <code>NotAction</code> or <code>NotResource</code>
   (<a href="../../operations-guide/administration/authentication/#condition-keys">condition keys</a>).</li>
+</ul>
+<h3 id="upgrading-a-010-rc4-cluster">Upgrading a 0.1.0-rc.4 cluster<a class="headerlink" href="#upgrading-a-010-rc4-cluster" title="Permanent link">&para;</a></h3>
+<p>One node at a time, as any upgrade
+(<a href="../../operations-guide/operations/upgrades/">upgrades</a>): rc.4 nodes and
+nodes of this release run side by side. Before it, or right after:</p>
+<ul>
+<li><strong>Add the version actions to policies that need them.</strong> A policy that
+  names <code>s3:GetObject</code> or <code>s3:DeleteObject</code> and whose users read or delete
+  by <code>versionId</code> needs <code>s3:GetObjectVersion</code> and <code>s3:DeleteObjectVersion</code>
+  too; one whose users override GOVERNANCE locks needs
+  <code>s3:BypassGovernanceRetention</code>. <code>s3:*</code> covers them all.</li>
+<li><strong>A gateway that serves a website from a bucket</strong> needs
+  <code>--allow-active-content</code>, or its pages run no scripts.</li>
+<li><strong>Stored policies are kept as they are.</strong> One with a condition no
+  request can meet, or with <code>NotAction</code> or <code>NotResource</code>, is refused only
+  the next time it is saved.</li>
+<li><strong>Review what untrusted users could have changed</strong>, as the first fix
+  below says.</li>
 </ul>
 <h3 id="fixes">Fixes<a class="headerlink" href="#fixes" title="Permanent link">&para;</a></h3>
 <ul>
@@ -4556,7 +4739,7 @@ format level 10; 0.1.0-rc.1 is 8. Before finalizing:</p>
   published.</li>
 </ul>
 <h2 id="how-it-was-tested">How it was tested<a class="headerlink" href="#how-it-was-tested" title="Permanent link">&para;</a></h2>
-<p>On 0.1.0-rc.4's code: the first row, on every change, and ceph s3-tests
+<p>On 0.1.0-rc.5's code: the first row, on every change, and ceph s3-tests
 on Linux x86_64. The soak, the chaos suite, s3-tests on arm64 and the
 performance comparison ran on 0.1.0-rc.1's.</p>
 <table>
@@ -4573,7 +4756,7 @@ performance comparison ran on 0.1.0-rc.1's.</p>
 </tr>
 <tr>
 <td><a href="../../developer-guide/s3-compatibility/">ceph s3-tests</a>, Linux x86_64</td>
-<td>681 of 687 applicable pass; the other 6 are known gaps. No bugs</td>
+<td>681 of 687 applicable pass (680 in the full run, and one that collides with a test beside it passes with one worker); the other 6 are known gaps. No bugs</td>
 </tr>
 <tr>
 <td><a href="../../developer-guide/s3-compatibility/">ceph s3-tests</a>, Linux arm64</td>
@@ -4599,6 +4782,11 @@ performance comparison ran on 0.1.0-rc.1's.</p>
 </table>
 <h2 id="known-issues">Known issues<a class="headerlink" href="#known-issues" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>0.1.0-rc.5 has no macOS binary:</strong> ISA-L's arm64 assembly did not
+  assemble on the macOS 15 build machine with any Xcode from 16.0 to
+  26.3, and a source build on a Mac with one of those is likely to fail
+  the same way. Linux is unaffected; on a Mac, run the container image
+  (<a href="../../operations-guide/installation/macos/#apple-silicon">macOS</a>).</li>
 <li><strong>Meta's memory grows under sustained load:</strong> from about 37 MB to
   190–340 MB over the 48-hour soak, 498 MB at the peak. It doesn't grow
   with uptime alone; a heap profile is next.</li>
