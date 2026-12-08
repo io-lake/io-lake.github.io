@@ -3236,7 +3236,7 @@ previews. Every feature and how far it has been proven is in
 <tbody>
 <tr>
 <td><strong>S3</strong></td>
-<td>Passes 680 of 687 applicable <a href="developer-guide/s3-compatibility/">ceph s3-tests</a>; the other 7 are written down, none a bug. Versioning, Object Lock, lifecycle, multipart, checksums, SSE, bucket policies, IAM and STS APIs, tenants, replication between clusters, S3 Select, audit</td>
+<td>Passes 681 of 687 applicable <a href="developer-guide/s3-compatibility/">ceph s3-tests</a>; the other 6 are written down, none a bug. Versioning, Object Lock, lifecycle, multipart, checksums, SSE, bucket policies, IAM and STS APIs, tenants, replication between clusters, S3 Select, audit</td>
 </tr>
 <tr>
 <td><strong>Storage core</strong></td>
@@ -3283,19 +3283,19 @@ previews. Every feature and how far it has been proven is in
 <tr>
 <th>Test</th>
 <th>What it shows</th>
-<th>Latest (0.1.0 release candidate)</th>
+<th>Latest run</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="developer-guide/s3-compatibility/">S3 compatibility</a></td>
 <td>ceph/s3-tests, the suite Ceph RGW is built against; every failure labelled with why</td>
-<td>680 of 687 applicable pass</td>
+<td>681 of 687 applicable pass</td>
 </tr>
 <tr>
 <td><a href="developer-guide/chaos/">Chaos</a></td>
 <td>A six-machine cluster under writes from two gateways while the meta leader is killed, hosts lose power, the network is cut, disks are pulled and drives lost for good. Every acknowledged object is read back after each fault</td>
-<td>Passes; 81,436 writes intact, writes paused at most 13.2 s</td>
+<td>Passed on 0.1.0-rc.1, not run again since; 81,436 writes intact, writes paused at most 13.2 s</td>
 </tr>
 <tr>
 <td>Crash consistency</td>
@@ -3305,7 +3305,7 @@ previews. Every feature and how far it has been proven is in
 <tr>
 <td><a href="developer-guide/chaos/#the-soak">Long soak</a></td>
 <td>48 hours on a lab host: overwrites and deletes, disks filling, power cuts, partitions, drives lost, repair, and an audit of every key at the end</td>
-<td>Passes: 84 faults, 7.02 M operations, nothing lost or leaked</td>
+<td>Passed on 0.1.0-rc.1, not run again since: 84 faults, 7.02 M operations, nothing lost or leaked</td>
 </tr>
 <tr>
 <td><a href="developer-guide/performance/">Performance</a></td>

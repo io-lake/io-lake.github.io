@@ -3238,7 +3238,11 @@ followed by a check:</p>
   the listed pairs of OSDs can be stopped and every object still reads.</li>
 </ul>
 <h2 id="latest-2026-10-18-passes">Latest: 2026-10-18: passes<a class="headerlink" href="#latest-2026-10-18-passes" title="Permanent link">&para;</a></h2>
-<p>The code of the 0.1.0 release candidate; 4+2 erasure coding; the VMs
+<p>This run and the soak below were on the first release candidate,
+0.1.0-rc.1. Neither has been run again on the candidates after it, which
+changed the stripe writer, placement and meta's read path: the figures
+here describe rc.1.</p>
+<p>The code of 0.1.0-rc.1; 4+2 erasure coding; the VMs
 run release builds. A fault that destroys a drive waits first for every
 placement group to be Clean.</p>
 <table>
