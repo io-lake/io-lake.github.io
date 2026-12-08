@@ -3395,6 +3395,11 @@ Content-Type: application/json
 {"type":"end","matches":6,"bytes_scanned":453,"truncated":false,"elapsed_ms":5,"objects_scanned":3}
 </code></pre></div>
 <p>Every match now carries <code>bucket</code> and <code>key</code> so agents can cross-reference.</p>
+<p><strong>Each object is read only if the caller may read it.</strong> The scan is
+admitted when the caller may read objects of the bucket (<code>s3:GetObject</code>),
+and then every key under the prefix is authorized as its own <code>GET</code>: a key a
+policy denies, or outside a scoped key's prefix, is skipped without a word
+in the answer.</p>
 <h2 id="agent-pattern-grep-then-range-fetch">Agent pattern: grep then Range-fetch<a class="headerlink" href="#agent-pattern-grep-then-range-fetch" title="Permanent link">&para;</a></h2>
 <p>The canonical LLM workflow: small matches go straight into context;
 larger fetches happen only when the agent decides they're needed.</p>

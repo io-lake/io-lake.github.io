@@ -2389,6 +2389,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#one-sub-resource-spelled-plainly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One sub-resource, spelled plainly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-browser-may-do-with-an-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a browser may do with an object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#virtual-hosted-addressing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3614,6 +3636,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#one-sub-resource-spelled-plainly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One sub-resource, spelled plainly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-browser-may-do-with-an-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a browser may do with an object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#virtual-hosted-addressing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4150,6 +4194,26 @@
   full (ENOSPC, EDQUOT). SDKs don't retry it, as they do a <code>503</code>
   (<a href="../../operations/failure-recovery/#full-disks">full disks</a>).</li>
 </ul>
+<h3 id="one-sub-resource-spelled-plainly">One sub-resource, spelled plainly<a class="headerlink" href="#one-sub-resource-spelled-plainly" title="Permanent link">&para;</a></h3>
+<p>A request names at most one sub-resource (<code>?policy</code>, <code>?tagging</code>,
+<code>?uploadId=…</code>, <code>?versions</code>, …), with whatever parameters qualify it
+(<code>versionId</code>, <code>partNumber</code>, <code>prefix</code>, …). A request naming two different
+ones (<code>?uploadId=X&amp;select</code>) is refused with <code>400 InvalidRequest</code>, and so is
+one whose parameter <em>name</em> is percent-encoded or contains <code>+</code>
+(<code>?%70olicy</code>): <code>400 InvalidArgument</code>. No S3 operation needs either, and
+SigV4 forbids encoding the characters parameter names are made of. Values
+are encoded as usual.</p>
+<h3 id="what-a-browser-may-do-with-an-object">What a browser may do with an object<a class="headerlink" href="#what-a-browser-may-do-with-an-object" title="Permanent link">&para;</a></h3>
+<p>Every answer of the S3 endpoint carries <code>X-Content-Type-Options: nosniff</code>
+and <code>Content-Security-Policy: sandbox</code>. An object keeps the content type
+its writer gave it, so an HTML or SVG object opened in a browser is shown,
+but as a document with an origin of its own and no scripts: it can't call
+the console or the admin API as whoever is signed in there. S3 clients
+ignore both headers.</p>
+<p>To serve a website with scripts from a bucket, start the gateway with
+<code>--allow-active-content</code>, which leaves the sandbox off. Do that only on an
+endpoint whose host name no browser is signed in to the console on (a
+separate host name, not only a separate port: cookies ignore ports).</p>
 <h3 id="virtual-hosted-addressing">Virtual-hosted addressing<a class="headerlink" href="#virtual-hosted-addressing" title="Permanent link">&para;</a></h3>
 <p>The gateway reads a bucket from the host name once it is told the
 domains buckets are named under: <code>--s3-domain</code> on the gateway (repeat

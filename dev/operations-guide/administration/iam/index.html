@@ -3778,8 +3778,14 @@ key refuses just that key. Nothing is deleted, and reactivating restores
 access. Gateways cache credentials for at most 15 seconds, so the change
 takes effect everywhere within that time.</p>
 <p>A <strong>scoped key</strong> (one with a <code>scope</code>) can only reach that bucket or prefix,
-and is refused on the admin API entirely. A credential handed to a workload
-therefore can't mint itself a wider one.</p>
+and is refused on the admin API entirely, the system admin's scoped keys
+included. A credential handed to a workload therefore can't mint itself a
+wider one.</p>
+<p><strong>A console session lasts no longer than the key it was opened with.</strong>
+Deleting or deactivating the key, or deleting its user, ends the session
+within the same 15 seconds; the console then asks to sign in again. A
+session opened through an identity provider has no key: it ends when it
+expires or its tenant is disabled.</p>
 <p>User names are case-insensitive (<code>Alice</code> and <code>alice</code> are one user) and
 unique across the cluster, not only within a tenant. A user has a path
 (<code>/</code>, or <code>/team/</code>), which is part of its ARN:
@@ -3863,11 +3869,60 @@ starts with none. Deleting a user takes its inline policies, attachments
 and group memberships with it.</p>
 <p>Attaching and detaching take effect immediately on the gateway that made the
 change, and within 15 seconds on the others.</p>
+<p><strong>Versions and locks have their own actions</strong>, as in S3. A request that
+names a version (<code>?versionId=</code>) needs the version's action, not the plain
+one:</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Without <code>versionId</code></th>
+<th>With <code>versionId</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code>, <code>HEAD</code> object</td>
+<td><code>s3:GetObject</code></td>
+<td><code>s3:GetObjectVersion</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code> object</td>
+<td><code>s3:DeleteObject</code> (adds a delete marker in a versioned bucket)</td>
+<td><code>s3:DeleteObjectVersion</code> (destroys the version)</td>
+</tr>
+<tr>
+<td><code>GET</code> / <code>PUT</code> / <code>DELETE</code> <code>?tagging</code></td>
+<td><code>s3:GetObjectTagging</code>, <code>s3:PutObjectTagging</code>, <code>s3:DeleteObjectTagging</code></td>
+<td><code>s3:GetObjectVersionTagging</code>, <code>s3:PutObjectVersionTagging</code>, <code>s3:DeleteObjectVersionTagging</code></td>
+</tr>
+<tr>
+<td><code>GET ?acl</code></td>
+<td><code>s3:GetObjectAcl</code></td>
+<td><code>s3:GetObjectVersionAcl</code></td>
+</tr>
+<tr>
+<td>a copy's source</td>
+<td><code>s3:GetObject</code></td>
+<td><code>s3:GetObjectVersion</code></td>
+</tr>
+</tbody>
+</table>
+<p>A batch delete (<code>POST ?delete</code>) asks the same of each key it names.
+Overriding a GOVERNANCE lock (<code>x-amz-bypass-governance-retention: true</code>)
+needs <code>s3:BypassGovernanceRetention</code> on the object as well as the right to
+delete it or set its retention; without it the header is ignored and the
+lock answers as it does to anyone. The bucket's owner and the system admin
+hold every action, these included. <code>s3:*</code> and <code>s3:Get*</code>-style wildcards
+cover them; a policy that lists <code>s3:GetObject</code> and <code>s3:DeleteObject</code> by name
+does not.</p>
 <p>Policies support every IAM condition operator, plus <code>IfExists</code>,
 <code>ForAnyValue:</code>/<code>ForAllValues:</code> and <code>Null</code>. A document using an unknown
 operator is refused when you save it rather than being silently ignored. Policies
 written for AWS work unchanged: <code>arn:aws:</code> ARNs and <code>{"AWS": ...}</code>
-principals mean the same as <code>arn:obio:</code> and <code>{"OBIO": ...}</code>. See <a href="../authentication/#condition-keys">condition
+principals mean the same as <code>arn:obio:</code> and <code>{"OBIO": ...}</code>. A condition on
+a key no request carries, and <code>NotAction</code> or <code>NotResource</code>, are refused when
+you save the policy too. See <a href="../authentication/#condition-keys">condition
 keys</a>.</p>
 <h2 id="groups">Groups<a class="headerlink" href="#groups" title="Permanent link">&para;</a></h2>
 <table>

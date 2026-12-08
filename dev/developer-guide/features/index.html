@@ -3138,7 +3138,7 @@ its notes (<a href="../../releases/0.1.0/">0.1.0</a>).</p>
 <li><strong>PUT/GET /{bucket}/{key}?retention</strong> — Per-object retention (mode + retain-until-date)</li>
 <li><strong>PUT/GET /{bucket}/{key}?legal-hold</strong> — Per-object legal hold (ON/OFF)</li>
 <li><strong>Delete enforcement</strong>: Objects under retention or legal hold cannot be deleted (403 <code>AccessDenied</code>)</li>
-<li><strong>Governance bypass</strong>: <code>x-amz-bypass-governance-retention: true</code> header allows deletion</li>
+<li><strong>Governance bypass</strong>: <code>x-amz-bypass-governance-retention: true</code> header allows deletion, for a caller with <code>s3:BypassGovernanceRetention</code></li>
 <li><strong>Lock at creation</strong>: <code>x-amz-bucket-object-lock-enabled: true</code> on CreateBucket; or later, <code>PutObjectLockConfiguration</code> on a bucket with versioning enabled (otherwise <code>409 InvalidBucketState</code>), as S3 allows. Versioning can't be suspended afterwards</li>
 </ul>
 <h3 id="cors-and-browser-uploads">CORS and browser uploads<a class="headerlink" href="#cors-and-browser-uploads" title="Permanent link">&para;</a></h3>
