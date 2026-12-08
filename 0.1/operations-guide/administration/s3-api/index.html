@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../assets/brand/iolake-favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1854,6 +1854,148 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_9" id="__nav_5_8_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026 12 08
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_8_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026 12 08
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_9_1" id="__nav_5_8_9_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux amd64
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_8_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_9_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux amd64
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/s3-compatibility/2026-12-08/linux-amd64/summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ceph s3-tests results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2387,6 +2529,28 @@
   
     <nav class="md-nav" aria-label="Addressing and signing">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-sub-resource-spelled-plainly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One sub-resource, spelled plainly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-browser-may-do-with-an-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a browser may do with an object
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#virtual-hosted-addressing" class="md-nav__link">
@@ -3614,6 +3778,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#one-sub-resource-spelled-plainly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One sub-resource, spelled plainly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-browser-may-do-with-an-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a browser may do with an object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#virtual-hosted-addressing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4150,6 +4336,26 @@
   full (ENOSPC, EDQUOT). SDKs don't retry it, as they do a <code>503</code>
   (<a href="../../operations/failure-recovery/#full-disks">full disks</a>).</li>
 </ul>
+<h3 id="one-sub-resource-spelled-plainly">One sub-resource, spelled plainly<a class="headerlink" href="#one-sub-resource-spelled-plainly" title="Permanent link">&para;</a></h3>
+<p>A request names at most one sub-resource (<code>?policy</code>, <code>?tagging</code>,
+<code>?uploadId=…</code>, <code>?versions</code>, …), with whatever parameters qualify it
+(<code>versionId</code>, <code>partNumber</code>, <code>prefix</code>, …). A request naming two different
+ones (<code>?uploadId=X&amp;select</code>) is refused with <code>400 InvalidRequest</code>, and so is
+one whose parameter <em>name</em> is percent-encoded or contains <code>+</code>
+(<code>?%70olicy</code>): <code>400 InvalidArgument</code>. No S3 operation needs either, and
+SigV4 forbids encoding the characters parameter names are made of. Values
+are encoded as usual.</p>
+<h3 id="what-a-browser-may-do-with-an-object">What a browser may do with an object<a class="headerlink" href="#what-a-browser-may-do-with-an-object" title="Permanent link">&para;</a></h3>
+<p>Every answer of the S3 endpoint carries <code>X-Content-Type-Options: nosniff</code>
+and <code>Content-Security-Policy: sandbox</code>. An object keeps the content type
+its writer gave it, so an HTML or SVG object opened in a browser is shown,
+but as a document with an origin of its own and no scripts: it can't call
+the console or the admin API as whoever is signed in there. S3 clients
+ignore both headers.</p>
+<p>To serve a website with scripts from a bucket, start the gateway with
+<code>--allow-active-content</code>, which leaves the sandbox off. Do that only on an
+endpoint whose host name no browser is signed in to the console on (a
+separate host name, not only a separate port: cookies ignore ports).</p>
 <h3 id="virtual-hosted-addressing">Virtual-hosted addressing<a class="headerlink" href="#virtual-hosted-addressing" title="Permanent link">&para;</a></h3>
 <p>The gateway reads a bucket from the host name once it is told the
 domains buckets are named under: <code>--s3-domain</code> on the gateway (repeat
@@ -5148,7 +5354,7 @@ supported: see <a href="../bucket-logging/">Bucket Logging</a>.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "dev", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../installation/sizing-calculator.js"></script>
       

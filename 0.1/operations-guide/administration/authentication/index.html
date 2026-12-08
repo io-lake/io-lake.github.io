@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../assets/brand/iolake-favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1818,6 +1818,148 @@
   
     <li class="md-nav__item">
       <a href="../../../developer-guide/s3-compatibility/2026-11-05/linux-amd64/summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ceph s3-tests results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_9" id="__nav_5_8_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026 12 08
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_8_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026 12 08
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_9_1" id="__nav_5_8_9_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux amd64
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_8_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_9_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux amd64
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/s3-compatibility/2026-12-08/linux-amd64/summary/" class="md-nav__link">
         
   
   
@@ -4383,8 +4525,20 @@ aws<span class="w"> </span>s3api<span class="w"> </span>delete-bucket-policy<spa
 <td>A tag on the object being accessed</td>
 </tr>
 <tr>
-<td><code>s3:x-amz-server-side-encryption</code>, <code>s3:x-amz-server-side-encryption-aws-kms-key-id</code></td>
+<td><code>s3:RequestObjectTag/&lt;key&gt;</code>, <code>s3:RequestObjectTagKeys</code></td>
+<td>The tags a write puts on the object</td>
+</tr>
+<tr>
+<td><code>s3:x-amz-server-side-encryption</code>, <code>s3:x-amz-server-side-encryption-aws-kms-key-id</code>, <code>s3:x-amz-server-side-encryption-customer-algorithm</code></td>
 <td>The encryption a write asks for</td>
+</tr>
+<tr>
+<td><code>s3:x-amz-acl</code>, <code>s3:x-amz-copy-source</code>, <code>s3:x-amz-metadata-directive</code>, <code>s3:x-amz-storage-class</code>, <code>s3:x-amz-content-sha256</code>, <code>s3:x-amz-object-lock-mode</code>, <code>s3:x-amz-object-lock-legal-hold</code></td>
+<td>The request header of that name</td>
+</tr>
+<tr>
+<td><code>aws:PrincipalArn</code>, <code>aws:PrincipalAccount</code>, <code>aws:SourceArn</code>, <code>aws:SourceAccount</code></td>
+<td>In a role's trust policy and a log bucket's policy: who is asking, and for which bucket</td>
 </tr>
 <tr>
 <td><code>obio:CredentialType</code></td>
@@ -4399,6 +4553,16 @@ aws<span class="w"> </span>s3api<span class="w"> </span>delete-bucket-policy<spa
 <p>Every IAM condition operator is supported, with <code>IfExists</code>,
 <code>ForAnyValue:</code>/<code>ForAllValues:</code> and <code>Null</code>. A policy using an unknown
 operator is refused when it's saved.</p>
+<p>A policy is also refused when it's saved if it would never take effect:</p>
+<ul>
+<li><strong>A condition on an <code>aws:</code> or <code>s3:</code> key not in the table</strong> (<code>aws:Referer</code>,
+  <code>aws:UserAgent</code>, <code>s3:VersionId</code>, <code>s3:max-keys</code>, …). No request carries
+  such a key, so a <code>Deny</code> conditioned on it would deny nothing.</li>
+<li><strong>A statement with <code>NotAction</code> or <code>NotResource</code>.</strong> Neither is implemented;
+  name the actions and resources with <code>Action</code> and <code>Resource</code>.</li>
+</ul>
+<p>A policy stored before this check is still read, and its unsupported
+conditions still never hold; save it again to find out.</p>
 <hr />
 <h2 id="anonymous-access">Anonymous Access<a class="headerlink" href="#anonymous-access" title="Permanent link">&para;</a></h2>
 <p>An unsigned request is anonymous. It reaches only what a bucket policy grants
@@ -4541,7 +4705,7 @@ aws<span class="w"> </span>s3<span class="w"> </span>--endpoint-url<span class="
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "dev", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../installation/sizing-calculator.js"></script>
       

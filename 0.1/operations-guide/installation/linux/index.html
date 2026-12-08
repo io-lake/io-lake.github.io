@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../assets/brand/iolake-favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1854,6 +1854,148 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_9" id="__nav_5_8_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026 12 08
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_8_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026 12 08
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_9_1" id="__nav_5_8_9_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux amd64
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_8_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_9_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux amd64
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/s3-compatibility/2026-12-08/linux-amd64/summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ceph s3-tests results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3607,7 +3749,7 @@ blocks), not ext4/xfs — <code>mkfs</code>-ing first is <em>not</em> required a
 archive of the service binaries. Those are in the container image
 (<code>ghcr.io/io-lake/iolake</code>, see <a href="../docker/">Docker</a>) or
 <a href="#3-build-from-source">built from source</a>.</p>
-<div class="highlight"><pre><span></span><code><span class="nv">TAG</span><span class="o">=</span>v0.1.0-rc.4
+<div class="highlight"><pre><span></span><code><span class="nv">TAG</span><span class="o">=</span>v0.1.0-rc.5
 <span class="nv">ARCH</span><span class="o">=</span><span class="k">$(</span>uname<span class="w"> </span>-m<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/x86_64/amd64/;s/aarch64/arm64/'</span><span class="k">)</span>
 <span class="nv">BASE</span><span class="o">=</span>https://github.com/io-lake/iolake/releases/download/<span class="nv">$TAG</span>
 curl<span class="w"> </span>-LO<span class="w"> </span><span class="nv">$BASE</span>/iolake-aio-<span class="nv">$TAG</span>-linux-<span class="nv">$ARCH</span>
@@ -3617,7 +3759,7 @@ sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </
 iolake-aio<span class="w"> </span>--version
 </code></pre></div>
 <p><code>releases/latest/download/…</code> doesn't work for a pre-release such as
-<code>v0.1.0-rc.4</code>: name the tag.</p>
+<code>v0.1.0-rc.5</code>: name the tag.</p>
 <p>The release binary needs <strong>glibc 2.28 or later</strong> and nothing else. It
 is built on AlmaLinux 8 (glibc 2.28); PCRE2 is linked in, and its TLS
 is rustls, so it loads no OpenSSL. The only shared libraries it loads
@@ -3994,7 +4136,7 @@ sudo<span class="w"> </span>userdel<span class="w"> </span>objectio<span class="
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "dev", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../sizing-calculator.js"></script>
       

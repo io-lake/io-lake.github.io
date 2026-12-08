@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../assets/brand/iolake-favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1854,6 +1854,148 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_9" id="__nav_5_8_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026 12 08
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_8_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026 12 08
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_9_1" id="__nav_5_8_9_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux amd64
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_8_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_9_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux amd64
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/s3-compatibility/2026-12-08/linux-amd64/summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ceph s3-tests results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3286,7 +3428,7 @@ authentication.</p>
 <tbody>
 <tr>
 <td>AIO release binary</td>
-<td>Linux (amd64, arm64), macOS (Apple Silicon)</td>
+<td>Linux (amd64, arm64); macOS (Apple Silicon) up to 0.1.0-rc.4</td>
 <td>Laptop-local S3/Iceberg/Delta endpoint</td>
 </tr>
 <tr>
@@ -3309,14 +3451,15 @@ engine uses <code>O_DIRECT</code>, <code>ioctl BLKGETSIZE64</code>, and other un
 interfaces; there is no meaningful cfg-gate to Windows.</p>
 <hr />
 <h2 id="1-aio-release-binary-fastest">1. AIO release binary (fastest)<a class="headerlink" href="#1-aio-release-binary-fastest" title="Permanent link">&para;</a></h2>
-<p>Each release publishes <code>iolake-aio</code> for three platforms, named with the
+<p>Each release publishes <code>iolake-aio</code> for Linux, and up to 0.1.0-rc.4 for
+macOS too (<a href="../macos/#apple-silicon">0.1.0-rc.5 has no macOS binary</a>), named with the
 release tag: <code>iolake-aio-&lt;tag&gt;-linux-amd64</code>, <code>-linux-arm64</code> and
 <code>-darwin-arm64</code>, each with a <code>.sha256</code>, plus <code>SHA256SUMS.txt</code>. There is
 no Intel macOS binary (<a href="#2-aio-built-from-source">build it</a>), and no
-archive of the other binaries. The current release, <code>v0.1.0-rc.4</code>, is a
+archive of the other binaries. The current release, <code>v0.1.0-rc.5</code>, is a
 pre-release, which GitHub's <code>releases/latest</code> link skips: name the tag.</p>
-<div class="highlight"><pre><span></span><code><span class="nv">TAG</span><span class="o">=</span>v0.1.0-rc.4
-<span class="nv">PLATFORM</span><span class="o">=</span>linux-amd64<span class="w">     </span><span class="c1"># or linux-arm64, darwin-arm64</span>
+<div class="highlight"><pre><span></span><code><span class="nv">TAG</span><span class="o">=</span>v0.1.0-rc.5
+<span class="nv">PLATFORM</span><span class="o">=</span>linux-amd64<span class="w">     </span><span class="c1"># or linux-arm64</span>
 <span class="nv">BASE</span><span class="o">=</span>https://github.com/io-lake/iolake/releases/download/<span class="nv">$TAG</span>
 curl<span class="w"> </span>-LO<span class="w"> </span><span class="nv">$BASE</span>/iolake-aio-<span class="nv">$TAG</span>-<span class="nv">$PLATFORM</span>
 curl<span class="w"> </span>-LO<span class="w"> </span><span class="nv">$BASE</span>/iolake-aio-<span class="nv">$TAG</span>-<span class="nv">$PLATFORM</span>.sha256
@@ -3490,7 +3633,7 @@ survives the loss of two OSDs' disks, not of the machine.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "dev", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../sizing-calculator.js"></script>
       
