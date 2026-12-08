@@ -4070,6 +4070,32 @@ the same core. Apache-2.0, every feature.</p>
   authorized once, for the bucket; a <code>Deny</code> on some keys, or a scoped
   key's prefix, did not apply to the objects it then read. Each key is
   now authorized as its own read.</li>
+<li><strong>A read during a placement group's move could miss an object or serve
+  an old one.</strong> A member that had just taken a position, with none of the
+  group's objects yet, counted toward the read quorum like any other: its
+  "not found" could outvote the copies that held the object. Such a member
+  now counts only together with the member it is being filled from, which
+  a read asks as well; with too few whole copies the read is a 503, not a
+  wrong answer
+  (object metadata quorum).</li>
+<li><strong>A placement group could change every member at once.</strong> Existing
+  objects then read as missing until the new members were filled. A group
+  now changes no more positions at a time than a write can miss (2 of 6, 1
+  of 3), and the next change waits for the fill
+  (recovery).</li>
+<li><strong>Recovery freed an overwritten object's shards at once.</strong> When it
+  replaced a stale copy it freed the shards of the object that copy held,
+  where the gateway waits two minutes in the same position because a
+  write still in flight can make that object current again. Recovery now
+  waits as long, and frees only once every member answers and none holds
+  the object.</li>
+<li><strong>A meta follower that needed a large snapshot never caught up.</strong> The
+  leader waited 200 ms for each piece of a snapshot to be acknowledged,
+  and the last is acknowledged only once the follower has installed the
+  whole database; past that the leader started the snapshot over. It now
+  waits 30 minutes (meta).</li>
+<li><strong>Dependencies with security advisories are updated</strong>, and every build
+  is checked against the advisory database, licences and sources.</li>
 </ul>
 <h2 id="changes-since-010-rc3">Changes since 0.1.0-rc.3<a class="headerlink" href="#changes-since-010-rc3" title="Permanent link">&para;</a></h2>
 <h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
