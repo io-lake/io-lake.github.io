@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../assets/brand/iolake-favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../sizing-calculator.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3590,15 +3590,7 @@ build from source. Erasure coding is ISA-L's on both, as on Linux.</p>
 <p>This is the fastest path and the one you'll actually want 95% of the
 time on macOS.</p>
 <h3 id="apple-silicon">Apple Silicon<a class="headerlink" href="#apple-silicon" title="Permanent link">&para;</a></h3>
-<p><strong>0.1.0-rc.5 has no macOS binary.</strong> Its build needs ISA-L's arm64
-assembly, which did not assemble on the macOS 15 build machine with any
-Xcode from 16.0 to 26.3; a source build on a Mac with one of those is
-likely to fail the same way. Run rc.5 from the
-<a href="../docker/">container image</a>, or use the 0.1.0-rc.4 binary below for local
-development only: rc.4 has the authorization fault that rc.5 fixes
-(<a href="../../../releases/0.1.0/#changes-since-010-rc4">release notes</a>), so
-don't let anyone else sign requests to it.</p>
-<div class="highlight"><pre><span></span><code><span class="nv">TAG</span><span class="o">=</span>v0.1.0-rc.4
+<div class="highlight"><pre><span></span><code><span class="nv">TAG</span><span class="o">=</span>v0.1.0-rc.5
 <span class="nv">BASE</span><span class="o">=</span>https://github.com/io-lake/iolake/releases/download/<span class="nv">$TAG</span>
 curl<span class="w"> </span>-LO<span class="w"> </span><span class="nv">$BASE</span>/iolake-aio-<span class="nv">$TAG</span>-darwin-arm64
 curl<span class="w"> </span>-LO<span class="w"> </span><span class="nv">$BASE</span>/iolake-aio-<span class="nv">$TAG</span>-darwin-arm64.sha256
@@ -3607,7 +3599,7 @@ chmod<span class="w"> </span>+x<span class="w"> </span>iolake-aio-<span class="n
 sudo<span class="w"> </span>mv<span class="w"> </span>iolake-aio-<span class="nv">$TAG</span>-darwin-arm64<span class="w"> </span>/usr/local/bin/iolake-aio
 </code></pre></div>
 <p>The release binary is named with its tag, and a pre-release such as
-<code>v0.1.0-rc.4</code> isn't reachable through <code>releases/latest</code>: name the tag.</p>
+<code>v0.1.0-rc.5</code> isn't reachable through <code>releases/latest</code>: name the tag.</p>
 <h3 id="intel">Intel<a class="headerlink" href="#intel" title="Permanent link">&para;</a></h3>
 <p>There is no release binary for Intel Macs: build it
 (<a href="#3-build-from-source-contributor-path">below</a>).</p>
@@ -3646,6 +3638,12 @@ brew<span class="w"> </span>install<span class="w"> </span>nasm<span class="w"> 
 <span class="c1"># ISA-L's build runs autoreconf, which wants `libtoolize`; Homebrew</span>
 <span class="c1"># names it glibtoolize and keeps the plain name here</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>brew<span class="w"> </span>--prefix<span class="w"> </span>libtool<span class="k">)</span><span class="s2">/libexec/gnubin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+<span class="c1"># ISA-L's configure picks its arm64 assembly on an Apple Silicon Mac,</span>
+<span class="c1"># and Apple's assembler rejects it; under the host name older autotools</span>
+<span class="c1"># gave a Mac, it builds its portable code. Apple Silicon only: skip the</span>
+<span class="c1"># two lines on an Intel Mac</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'ac_cv_build=arm-apple-darwin\nac_cv_host=arm-apple-darwin\n'</span><span class="w"> </span>&gt;<span class="w"> </span>~/.iolake-config.site
+<span class="nb">export</span><span class="w"> </span><span class="nv">CONFIG_SITE</span><span class="o">=</span>~/.iolake-config.site
 
 <span class="c1"># Node 22+ for the console SPA (only if you need /_console/)</span>
 brew<span class="w"> </span>install<span class="w"> </span>node@22

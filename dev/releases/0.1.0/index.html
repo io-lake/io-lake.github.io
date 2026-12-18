@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/brand/iolake-favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../operations-guide/installation/sizing-calculator.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4782,11 +4782,11 @@ performance comparison ran on 0.1.0-rc.1's.</p>
 </table>
 <h2 id="known-issues">Known issues<a class="headerlink" href="#known-issues" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>0.1.0-rc.5 has no macOS binary:</strong> ISA-L's arm64 assembly did not
-  assemble on the macOS 15 build machine with any Xcode from 16.0 to
-  26.3, and a source build on a Mac with one of those is likely to fail
-  the same way. Linux is unaffected; on a Mac, run the container image
-  (<a href="../../operations-guide/installation/macos/#apple-silicon">macOS</a>).</li>
+<li><strong>On an Apple Silicon Mac, a source build needs a setting:</strong> ISA-L's
+  configure picks arm64 assembly that Apple's assembler rejects, with
+  the autotools Homebrew now installs. The 0.1.0-rc.5 macOS binary was
+  added to the release ten days after the others for that reason
+  (<a href="../../operations-guide/installation/macos/#3-build-from-source-contributor-path">macOS</a>).</li>
 <li><strong>Meta's memory grows under sustained load:</strong> from about 37 MB to
   190–340 MB over the 48-hour soak, 498 MB at the peak. It doesn't grow
   with uptime alone; a heap profile is next.</li>
